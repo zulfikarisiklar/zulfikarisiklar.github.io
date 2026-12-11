@@ -1,7 +1,775 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Load Finder</title>
-<style>body{font:16px/1.65 system-ui;max-width:800px;margin:40px auto;padding:0 20px;color:#10213a}a{color:#1d4ed8}</style>
-<h1>Load Finder</h1>
-<p>A freight marketplace connecting shippers and truck drivers. / Yük sahiplerini ve kamyon sürücülerini buluşturan nakliye pazaryeri.</p>
-<ul><li><a href="privacy.html">Privacy Policy / Gizlilik Politikası</a></li><li><a href="support.html">Support / Destek</a></li></ul>
+<html lang="en" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Load Finder — Post a Load or Find Freight</title>
+<meta name="description" content="Post a load and compare price offers from drivers and carriers, or find freight for your route and quote your price. No account needed.">
+<link rel="canonical" href="https://zulfikarisiklar.github.io/loadfinder/">
+<link rel="alternate" hreflang="en" href="https://zulfikarisiklar.github.io/loadfinder/">
+<link rel="alternate" hreflang="tr" href="https://zulfikarisiklar.github.io/loadfinder/tr/">
+<link rel="alternate" hreflang="x-default" href="https://zulfikarisiklar.github.io/loadfinder/">
+<meta name="theme-color" content="#2563EB">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Load Finder">
+<meta property="og:locale" content="en_US">
+<meta property="og:alternate_locale" content="tr_TR">
+<meta property="og:url" content="https://zulfikarisiklar.github.io/loadfinder/">
+<meta property="og:title" content="Load Finder — Post a Load or Find Freight">
+<meta property="og:description" content="Post a load and compare price offers from drivers and carriers, or find freight for your route and quote your price. No account needed.">
+<meta property="og:image" content="https://zulfikarisiklar.github.io/loadfinder/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Load Finder app icon beside the words: Post a load. Get offers. Watch it move.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Load Finder — Post a Load or Find Freight">
+<meta name="twitter:description" content="Post a load and compare price offers, or find freight for your route and quote your price. No account needed.">
+<meta name="twitter:image" content="https://zulfikarisiklar.github.io/loadfinder/img/og-en.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://zulfikarisiklar.github.io/loadfinder/#app",
+      "name": "Load Finder",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6785098948",
+      "description": "Freight marketplace for iPhone. Shippers post a load and compare price offers from drivers and carriers; drivers find freight for their route and quote their price. No account needed.",
+      "inLanguage": ["en", "tr", "de", "fr", "es", "pt-BR", "ru", "zh-Hans", "ar", "hi"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "Zülfikar Işıklar" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://zulfikarisiklar.github.io/loadfinder/#website",
+      "url": "https://zulfikarisiklar.github.io/loadfinder/",
+      "name": "Load Finder",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://zulfikarisiklar.github.io/loadfinder/#app" }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is Load Finder free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The app is free to download and posting a load is free. The free version shows ads and gives drivers 3 offer credits to start. A pack of 5 credits or a Premium subscription adds more. Prices are shown in the App Store." } },
+        { "@type": "Question", "name": "Do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "No. The app gives your device an anonymous ID and asks only for a display name. No phone number, no email, no password." } },
+        { "@type": "Question", "name": "Who transports my goods, and how do I pay?", "acceptedAnswer": { "@type": "Answer", "text": "The driver or carrier you choose. Load Finder is a marketplace: it doesn't transport goods and doesn't handle payments. You agree on the price in the app and pay the carrier directly." } },
+        { "@type": "Question", "name": "Is Load Finder a freight broker?", "acceptedAnswer": { "@type": "Answer", "text": "No. Load Finder owns no trucks, employs no drivers and takes no commission on loads. It connects people who have something to move with people who have a vehicle." } },
+        { "@type": "Question", "name": "Where can I use it?", "acceptedAnswer": { "@type": "Answer", "text": "Wherever the app is available on the App Store — currently 172 countries and regions. You type the pickup and delivery locations yourself, so cross-border loads work too." } },
+        { "@type": "Question", "name": "What if no load matches my route?", "acceptedAnswer": { "@type": "Answer", "text": "Load Finder is new, so what is listed varies by region. Save the search with “Notify Me for This Load Search” and you will get a notification as soon as a matching load is posted." } },
+        { "@type": "Question", "name": "Which vehicles are on Load Finder?", "acceptedAnswer": { "@type": "Answer", "text": "Mini trucks, box trucks, trailers, flatbeds, refrigerated trucks and tankers. When you post a load, you choose the type you need." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --canvas: #F3F6FB;
+    --canvas-2: #E9EFF8;
+    --sky: #DCE8FA;
+    --surface: #FFFFFF;
+    --core: #FDFEFF;
+    --shell: rgba(255, 255, 255, 0.62);
+    --field: #EEF1F6;
+    --ink: #0F172A;
+    --ink-2: #26344D;
+    --muted: #56657D;
+    --on-ink: #FFFFFF;
+    --night: #0B1730;
+    --on-night: #E8EEF9;
+    --hairline: rgba(15, 23, 42, 0.08);
+    --hairline-strong: rgba(15, 23, 42, 0.18);
+    --innerlight: rgba(255, 255, 255, 0.72);
+    --shadow-ink: 15, 23, 42;
+    --accent: #2563EB;
+    --accent-deep: #1D4ED8;
+    --accent-soft: #E6EEFD;
+    --on-accent: #FFFFFF;
+    --teal: #0D9488;
+    --teal-deep: #0F766E;
+    --teal-soft: #D9F0EC;
+    --amber-soft: #FCEBD0;
+    --amber-ink: #9A5B06;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-spring: cubic-bezier(0.16, 1.16, 0.3, 1);
+    /* Lets the FAQ answer animate to its natural height (ignored where unsupported). */
+    interpolate-size: allow-keywords;
+    --shell-radius: 26px;
+    --core-radius: 20px;
+    --control-radius: 14px;
+    --pill-radius: 999px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 104px; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(900px 520px at 84% -10%, var(--sky), transparent 70%);
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .hero > *, .pane > *, .bento > *, .section-head > * { min-width: 0; }
+  .skip { position: absolute; left: -999px; top: 10px; z-index: 100; padding: 10px 16px; border-radius: var(--pill-radius); background: var(--ink); color: var(--on-ink); }
+  .skip:focus { left: 10px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  main, .nav-shell, footer { position: relative; z-index: 1; }
+  .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .badge { display: inline-flex; height: 46px; border-radius: 10px; }
+  .badge img { display: block; height: 100%; width: auto; }
+
+  /* ============ FLOATING PILL NAV ============ */
+  .nav-shell {
+    position: sticky; top: 18px; z-index: 50;
+    margin: 18px auto 0; padding: 6px;
+    width: max-content; max-width: calc(100% - 40px);
+    border-radius: var(--pill-radius);
+    background: var(--shell);
+    backdrop-filter: saturate(160%) blur(22px);
+    -webkit-backdrop-filter: saturate(160%) blur(22px);
+    box-shadow: inset 0 1px 0 var(--innerlight), 0 0 0 1px var(--hairline), 0 12px 36px -18px rgba(var(--shadow-ink), 0.25);
+  }
+  .nav { display: flex; align-items: center; gap: 18px; padding: 6px 8px 6px 16px; border-radius: var(--pill-radius); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 700 16px/1 var(--font-display); letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+  .brand img { width: 26px; height: 26px; border-radius: 7px; box-shadow: 0 0 0 1px var(--hairline); }
+  .nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
+  .nav ul a { display: inline-block; padding: 9px 13px; border-radius: var(--pill-radius); color: var(--ink-2); text-decoration: none; font-size: 13.5px; font-weight: 500; transition: background 300ms var(--ease); }
+  .nav ul a:hover { background: rgba(var(--shadow-ink), 0.06); }
+  .nav ul a[aria-current="true"] { background: rgba(var(--shadow-ink), 0.08); color: var(--ink); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px;
+    border-radius: var(--pill-radius); background: var(--ink); color: var(--on-ink);
+    font: 600 13.5px/1 var(--font-body); text-decoration: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: transform 300ms var(--ease);
+  }
+  .pill:hover { transform: translateY(-1px); }
+  .pill:active { transform: scale(0.98); }
+  .pill .icon-wrap { width: 26px; height: 26px; border-radius: var(--pill-radius); background: rgba(255, 255, 255, 0.16); display: inline-flex; align-items: center; justify-content: center; transition: transform 360ms var(--ease-spring); }
+  .pill:hover .icon-wrap { transform: translateX(2px); }
+  .pill .icon { width: 13px; height: 13px; stroke-width: 2; }
+
+  /* ============ HERO ============ */
+  .hero { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 56px; align-items: center; padding-top: 84px; padding-bottom: 104px; min-height: 78vh; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px; padding: 6px 13px; border-radius: var(--pill-radius);
+    background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline);
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: var(--pill-radius); background: var(--accent); }
+  h1, h2, h3 { font-family: var(--font-display); }
+  .hero h1 { font-size: clamp(44px, 6.2vw, 80px); font-weight: 700; line-height: 0.98; letter-spacing: -0.04em; margin: 24px 0 26px; }
+  .hero h1 .soft { font-weight: 600; color: var(--muted); }
+  .lede { color: var(--muted); font-size: 18px; line-height: 1.55; max-width: 46ch; margin: 0 0 30px; }
+  .actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .ghost {
+    display: inline-flex; align-items: center; gap: 8px; padding: 14px 20px; border-radius: var(--pill-radius);
+    background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline-strong); color: var(--ink); text-decoration: none;
+    font: 500 14px/1 var(--font-body); transition: transform 300ms var(--ease), background 300ms var(--ease);
+  }
+  .ghost:hover { transform: translateY(-1px); }
+  .ghost:active { transform: scale(0.98); }
+  .ghost .icon { width: 15px; height: 15px; }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 0; margin: 26px 0 0; padding: 0; font-size: 13.5px; color: var(--muted); }
+  .facts li { display: inline-flex; align-items: center; white-space: nowrap; }
+  .facts li + li::before { content: ''; width: 4px; height: 4px; border-radius: var(--pill-radius); background: var(--hairline-strong); margin: 0 9px; }
+
+  /* Hero preview: the app's "Find Loads" screen, rebuilt from its own components. */
+  .panel {
+    padding: 10px; border-radius: var(--shell-radius); background: var(--shell);
+    box-shadow: inset 0 1px 0 var(--innerlight), 0 0 0 1px var(--hairline), 0 30px 60px -30px rgba(var(--shadow-ink), 0.35);
+  }
+  .panel .core { border-radius: var(--core-radius); background: linear-gradient(180deg, var(--core), var(--canvas-2)); box-shadow: inset 0 1px 0 var(--surface), inset 0 0 0 1px var(--hairline); padding: 24px; }
+  .screen-title { font: 700 30px/1 var(--font-display); letter-spacing: -0.025em; margin: 6px 2px 18px; }
+  .card { background: var(--surface); border-radius: 22px; padding: 18px; box-shadow: 0 0 0 1px var(--hairline), 0 14px 28px -22px rgba(var(--shadow-ink), 0.45); }
+  .card + .card { margin-top: 14px; }
+  .field { display: flex; align-items: center; gap: 10px; background: var(--field); border-radius: var(--control-radius); padding: 11px 14px; font-size: 14px; color: var(--ink-2); }
+  .field + .field { margin-top: 10px; }
+  .field .icon { width: 16px; height: 16px; stroke: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 14px; }
+  .chip { padding: 7px 13px; border-radius: var(--pill-radius); background: var(--accent-soft); color: var(--accent-deep); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .chip.on { background: var(--accent); color: var(--on-accent); }
+  .notify { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 12px; border-radius: var(--control-radius); background: var(--accent-soft); color: var(--accent-deep); font-size: 14px; font-weight: 600; }
+  .notify .icon { width: 16px; height: 16px; }
+  .lc-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .lc-title { font: 700 19px/1.2 var(--font-display); letter-spacing: -0.01em; }
+  .lc-status { display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: var(--pill-radius); background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .lc-status::before { content: ''; width: 6px; height: 6px; border-radius: var(--pill-radius); border: 1.5px solid currentColor; }
+  .lc-route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; font-size: 15px; font-weight: 600; }
+  .lc-end { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+  .lc-end i { width: 11px; height: 11px; border-radius: var(--pill-radius); background: var(--accent); }
+  .lc-end.dest i { background: var(--teal); }
+  .lc-line { position: relative; height: 26px; container-type: inline-size; background: repeating-linear-gradient(90deg, var(--hairline-strong) 0 6px, transparent 6px 13px) center / 100% 2px no-repeat; }
+  .truck { position: absolute; left: 0; top: 50%; margin-top: -12px; width: 32px; height: 24px; display: grid; place-items: center; background: var(--surface); border-radius: 8px; box-shadow: 0 0 0 1px var(--hairline), 0 8px 14px -8px rgba(var(--shadow-ink), 0.6); color: var(--ink); transform: translateX(4px); animation: drive 5.4s var(--ease) infinite alternate; }
+  .truck .icon { width: 18px; height: 18px; }
+  @keyframes drive { from { transform: translateX(4px); } to { transform: translateX(calc(100cqw - 36px)); } }
+  .lc-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin: 14px 0 14px; }
+  .lc-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { display: flex; flex-direction: column; gap: 3px; padding: 11px 12px; border-radius: 13px; }
+  .tile b { font: 700 15px/1.15 var(--font-body); letter-spacing: -0.01em; }
+  .tile small { font-size: 12px; font-weight: 500; }
+  .tile.price { background: var(--accent-soft); color: var(--accent-deep); }
+  .tile.weight { background: var(--teal-soft); color: var(--teal-deep); }
+  .tile.vehicle { background: var(--amber-soft); color: var(--amber-ink); }
+  .caption { margin: 14px 4px 0; font-size: 13px; color: var(--muted); text-align: center; }
+
+  /* ============ SECTION DEFAULTS ============ */
+  section.block { padding: 104px 0 0; }
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 56px; margin-bottom: 48px; }
+  .section-head .eyebrow { grid-column: 1; grid-row: 1; justify-self: start; }
+  .section-head h2 { grid-column: 1; grid-row: 2; font-size: clamp(32px, 4.2vw, 54px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; margin: 0; text-wrap: balance; }
+  .section-head p { grid-column: 2; grid-row: 1 / span 2; align-self: end; color: var(--muted); font-size: 17px; line-height: 1.55; margin: 0; max-width: 44ch; }
+
+  /* ============ HOW: ONE ROUTE, TWO SIDES ============ */
+  .switch { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 40px; border-radius: var(--pill-radius); background: var(--shell); box-shadow: inset 0 1px 0 var(--innerlight), 0 0 0 1px var(--hairline); }
+  .switch button { display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border: 0; border-radius: var(--pill-radius); background: transparent; color: var(--muted); font: 600 14px/1 var(--font-body); cursor: pointer; transition: background 300ms var(--ease), color 300ms var(--ease); }
+  .switch button:hover { color: var(--ink); }
+  .switch button[aria-selected="true"] { background: var(--ink); color: var(--on-ink); }
+  .switch button[data-side="driver"][aria-selected="true"] { background: var(--teal-deep); }
+  .switch .icon { width: 17px; height: 17px; }
+  .pane { display: grid; grid-template-columns: 1fr 0.86fr; gap: 56px; align-items: center; }
+  .pane[hidden] { display: none; }
+  .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: 18px; }
+  .steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.08em; color: var(--muted); padding-top: 5px; }
+  .steps h3 { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .steps p { margin: 0; color: var(--muted); font-size: 16px; max-width: 44ch; }
+  .pane .card { padding: 20px; }
+  .form-title { font: 700 18px/1.2 var(--font-display); margin: 0 0 16px; letter-spacing: -0.01em; }
+  .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .frow.one { grid-template-columns: 1fr; }
+  .fcell { background: var(--field); border-radius: var(--control-radius); padding: 9px 13px 10px; }
+  .fcell small { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .fcell span { font-size: 14px; color: var(--ink); font-weight: 500; }
+  .saved { display: flex; gap: 14px; align-items: flex-start; }
+  .saved .icon { width: 22px; height: 22px; color: var(--teal-deep); margin-top: 2px; }
+  .saved b { display: block; font-size: 16px; margin-bottom: 3px; }
+  .saved p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .tip { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--hairline-strong); font-size: 13.5px; color: var(--muted); }
+  .tip b { color: var(--ink-2); font-weight: 600; }
+
+  /* ============ FEATURES (double-bezel cards) ============ */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .b-card { padding: 8px; border-radius: var(--shell-radius); background: var(--shell); box-shadow: inset 0 1px 0 var(--innerlight), 0 0 0 1px var(--hairline), 0 24px 48px -30px rgba(var(--shadow-ink), 0.3); transition: transform 600ms var(--ease); }
+  .b-card:hover { transform: translateY(-3px); }
+  .b-card .core2 { height: 100%; border-radius: var(--core-radius); background: var(--core); box-shadow: inset 0 1px 0 var(--surface), inset 0 0 0 1px var(--hairline); padding: 28px; display: flex; flex-direction: column; }
+  .b-card .icon { width: 24px; height: 24px; color: var(--accent-deep); margin-bottom: 22px; }
+  .b-card.teal .icon { color: var(--teal-deep); }
+  .b-card h3 { font-size: 23px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; margin: 0 0 10px; }
+  .b-card p { font-size: 14.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+  .b-card .foot { margin-top: auto; padding-top: 22px; }
+  .span-2 { grid-column: span 2; } .span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; }
+  .quote { display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: var(--pill-radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline); font-size: 13px; color: var(--ink-2); }
+  .quote i { width: 8px; height: 8px; border-radius: var(--pill-radius); background: var(--teal); animation: pulse 2.6s var(--ease) infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45); } 70%, 100% { box-shadow: 0 0 0 10px rgba(13, 148, 136, 0); } }
+  .bubbles { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
+  .bubbles span { align-self: flex-start; padding: 7px 12px; border-radius: 13px 13px 13px 4px; background: var(--field); font-size: 13px; color: var(--ink-2); }
+  .bubbles span:last-child { align-self: flex-end; border-radius: 13px 13px 4px 13px; background: var(--accent-soft); color: var(--accent-deep); }
+  .who { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 7px; border-radius: var(--pill-radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline); font-size: 13.5px; font-weight: 600; }
+  .who i { width: 26px; height: 26px; border-radius: var(--pill-radius); background: var(--ink); color: var(--on-ink); font: 700 12px/26px var(--font-body); text-align: center; font-style: normal; }
+  .stars { display: inline-flex; gap: 3px; color: var(--amber-ink); margin-bottom: 8px; }
+  .stars .icon { width: 15px; height: 15px; margin: 0; }
+  .langs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .langs span { padding: 5px 11px; border-radius: var(--pill-radius); background: var(--field); font-size: 12px; color: var(--ink-2); font-weight: 500; }
+  .credits { display: flex; align-items: center; gap: 6px; }
+  .credits i { width: 14px; height: 14px; border-radius: var(--pill-radius); border: 2px solid var(--accent); }
+  .credits i.spent { border-color: var(--hairline-strong); }
+  .credits b { margin-left: 8px; font-size: 14px; }
+
+  /* ============ FREE VS PREMIUM ============ */
+  .compare { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border-radius: var(--core-radius); overflow: hidden; box-shadow: 0 0 0 1px var(--hairline), 0 24px 48px -34px rgba(var(--shadow-ink), 0.4); font-size: 15px; }
+  .compare th, .compare td { padding: 17px 22px; text-align: left; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
+  .compare thead th { font: 700 15px/1.2 var(--font-display); background: var(--canvas); color: var(--ink); }
+  .compare tbody th { font-weight: 600; color: var(--ink); width: 38%; }
+  .compare td { color: var(--muted); width: 31%; }
+  .compare .pro { background: var(--accent-soft); color: var(--ink); }
+  .compare .pro strong { color: var(--accent-deep); }
+  .fine { margin: 18px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+  /* ============ FAQ ============ */
+  .faq { display: grid; gap: 10px; }
+  .faq details { background: var(--surface); border-radius: 18px; box-shadow: 0 0 0 1px var(--hairline); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; font: 600 17px/1.45 var(--font-display); letter-spacing: -0.01em; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary .icon { width: 18px; height: 18px; color: var(--muted); transition: transform 360ms var(--ease-spring); }
+  .faq details[open] summary .icon { transform: rotate(45deg); }
+  /* Answer reveal: animates only where ::details-content and interpolate-size are supported; elsewhere it opens instantly as before. */
+  .faq details::details-content { block-size: 0; overflow: clip; transition: block-size 340ms var(--ease), content-visibility 340ms; transition-behavior: allow-discrete; }
+  .faq details[open]::details-content { block-size: auto; }
+  .faq details p { margin: 0; padding: 0 56px 22px 24px; color: var(--muted); max-width: 76ch; }
+  .faq details p b { color: var(--ink); font-weight: 600; }
+
+  /* ============ CLOSING ============ */
+  .closing { margin: 104px 28px 28px; padding: 104px 0; border-radius: 40px; background: var(--night); color: var(--on-night); position: relative; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 80px -40px rgba(var(--shadow-ink), 0.7); }
+  .closing::before { content: ''; position: absolute; inset: 0; background: radial-gradient(720px 380px at 22% 0%, rgba(37, 99, 235, 0.38), transparent 70%); pointer-events: none; }
+  .closing-route { position: absolute; left: 0; right: 0; top: 0; height: 100%; width: 100%; }
+  .closing-inner { position: relative; max-width: 880px; margin: 0 auto; padding: 0 32px; text-align: center; }
+  .closing h2 { font-size: clamp(40px, 5.4vw, 76px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin: 0 0 18px; text-wrap: balance; }
+  .closing p { color: rgba(232, 238, 249, 0.74); font-size: 17px; line-height: 1.55; margin: 0 auto 32px; max-width: 44ch; }
+  .closing .badge { height: 50px; }
+
+  /* ============ FOOTER ============ */
+  footer { padding: 44px 28px 34px; }
+  .site-foot { max-width: 1180px; margin: 0 auto; padding: 0; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 32px; font-size: 13.5px; color: var(--muted); }
+  .site-foot .brand { margin-bottom: 12px; }
+  .site-foot p { margin: 0; max-width: 46ch; font-size: 14px; line-height: 1.5; }
+  .site-foot h3 { margin: 0 0 10px; font: 600 13.5px/1.2 var(--font-body); color: var(--ink); }
+  .site-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .site-foot a { color: var(--muted); text-decoration: none; }
+  .site-foot a:hover { color: var(--ink); }
+
+  /* ============ MOTION ============ */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); }
+  .js .reveal.is-in { opacity: 1; transform: none; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1024px) {
+    .hero { gap: 36px; }
+    .pane { gap: 36px; }
+  }
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 72px; min-height: 0; }
+    .nav > nav { display: none; }
+    .section-head { grid-template-columns: 1fr; }
+    .section-head h2, .section-head p { grid-column: 1; grid-row: auto; }
+    .pane { grid-template-columns: 1fr; }
+    .bento { grid-template-columns: 1fr; }
+    .span-2, .span-3, .span-4 { grid-column: auto; }
+    .compare th, .compare td { padding: 13px 14px; font-size: 13.5px; }
+    .compare tbody th { width: auto; }
+    .closing { margin: 72px 28px 28px; padding: 80px 0; border-radius: 32px; }
+    .site-foot { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 640px) {
+    /* Hero facts as a 2x2 grid: as one wrapped row the dots landed at the start of the second line. */
+    .facts { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 8px 20px; }
+    .facts li + li::before { content: none; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 18px; }
+    section.block { padding-top: 72px; }
+    .panel .core { padding: 16px; }
+    .lc-route { font-size: 13.5px; gap: 8px; }
+    .lc-end { white-space: normal; }
+    .lc-tiles { grid-template-columns: 1fr 1fr; }
+    .tile.vehicle { grid-column: span 2; }
+    .switch { width: 100%; }
+    .switch button { flex: 1; justify-content: center; padding: 12px 10px; }
+    .closing { margin: 72px 16px 16px; border-radius: 28px; }
+    /* Narrow screens: each comparison row becomes a card with the two tiers side by side. */
+    .compare, .compare tbody { display: block; }
+    .compare thead { display: none; }
+    .compare tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--hairline); }
+    .compare tbody tr:last-child { border-bottom: 0; }
+    .compare tbody th { grid-column: 1 / -1; width: auto; padding: 16px 18px 4px; border-bottom: 0; background: var(--canvas); }
+    .compare td { display: block; width: auto; padding: 6px 18px 16px; border-bottom: 0; font-size: 14px; }
+    .compare td.pro { padding-top: 6px; }
+    .compare td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .compare td.pro::before { color: var(--accent-deep); }
+    .compare td.pro strong { font-size: 14px; }
+    .faq details p { padding-right: 24px; }
+    footer { padding-left: 18px; padding-right: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .truck { animation: none; transform: translateX(calc(50cqw - 16px)); }
+    .quote i { animation: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .pill, .pill .icon-wrap, .ghost, .b-card, .faq summary .icon { transition: none; }
+    .faq details::details-content { transition: none; }
+  }
+  @media print {
+    .js .reveal { opacity: 1; transform: none; }
+    .nav-shell { display: none; }
+    .closing { background: var(--canvas); color: var(--ink); box-shadow: none; }
+    .closing p { color: var(--muted); }
+    .closing-route { display: none; }
+  }
+</style>
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="nav-shell" data-od-id="topnav">
+  <header class="nav">
+    <a class="brand" href="./"><img src="img/apple-touch-icon.png" alt="" width="26" height="26">Load Finder</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#how" data-side-link="shipper">For shippers</a></li>
+        <li><a href="#how" data-side-link="driver">For drivers</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="pill" href="https://apps.apple.com/app/id6785098948"><span>Download</span><span class="icon-wrap"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></a>
+  </header>
+</div>
+
+<main id="main">
+  <section class="wrap hero" data-od-id="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span>Freight marketplace for iPhone</span>
+      <h1>Post a load.<br>Get offers.<br><span class="soft">Watch it move.</span></h1>
+      <p class="lede">Shippers post a load and compare price offers. Drivers find freight for their route and quote their price. No account needed.</p>
+      <div class="actions">
+        <a class="badge" href="https://apps.apple.com/app/id6785098948"><img src="img/app-store-badge-en.svg" alt="Download on the App Store" width="138" height="46"></a>
+        <a class="ghost" href="#how">See how it works<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
+      </div>
+      <ul class="facts">
+        <li>Free to download</li>
+        <li>No account needed</li>
+        <li>iOS 16 or later</li>
+        <li>10 languages</li>
+      </ul>
+    </div>
+
+    <div class="hero-preview">
+      <div class="panel" role="img" aria-label="Example of a load listing in the Load Finder app: Cement Bags, Houston to Dallas, 12 tons, flatbed">
+        <div class="core" aria-hidden="true">
+          <div class="screen-title">Find Loads</div>
+          <div class="card">
+            <div class="field"><svg class="icon" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5"/><path d="M13 13l4 4"/></svg>Houston, TX</div>
+            <div class="field"><svg class="icon" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5"/><path d="M13 13l4 4"/></svg>Dallas, TX</div>
+            <div class="chips"><span class="chip on">Any</span><span class="chip">Mini Truck</span><span class="chip">Box Truck</span><span class="chip">Trailer</span></div>
+            <div class="notify"><svg class="icon" viewBox="0 0 20 20"><path d="M5 8.5a5 5 0 0 1 10 0c0 3.5 1.5 4.5 1.5 4.5h-13S5 12 5 8.5z"/><path d="M8.5 15.5a1.5 1.5 0 0 0 3 0"/></svg>Notify Me for This Load Search</div>
+          </div>
+          <div class="card">
+            <div class="lc-head"><span class="lc-title">Cement Bags</span><span class="lc-status">Open</span></div>
+            <div class="lc-route">
+              <span class="lc-end"><i></i>Houston, TX</span>
+              <span class="lc-line"><span class="truck"><svg class="icon" viewBox="0 0 20 20"><path d="M2.5 5.5h9v9h-9zM11.5 8.5h3.6l2.4 3v3h-6z"/><circle cx="6" cy="15.6" r="1.6"/><circle cx="14.6" cy="15.6" r="1.6"/></svg></span></span>
+              <span class="lc-end dest"><i></i>Dallas, TX</span>
+            </div>
+            <div class="lc-meta"><span>Pickup</span><span>Sep 10, 02:55</span></div>
+            <div class="lc-tiles">
+              <div class="tile price"><b>$1,450.00</b><small>Rate</small></div>
+              <div class="tile weight"><b>12 t</b><small>Weight</small></div>
+              <div class="tile vehicle"><b>Flatbed</b><small>Vehicle</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="caption">Example listing. Prices are set by users.</p>
+    </div>
+  </section>
+
+  <section class="block" id="how" data-od-id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>How it works</span>
+        <h2>One route. Two sides of it.</h2>
+        <p>The same trip looks different when it's your load — or your truck. Pick a side to see your steps.</p>
+      </div>
+
+      <div class="switch reveal" role="tablist" aria-label="Choose your side">
+        <button type="button" role="tab" id="tab-shipper" data-side="shipper" aria-selected="true" aria-controls="pane-shipper"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l7 3.4v8l-7 3.4-7-3.4v-8z"/><path d="M3 6.2l7 3.4 7-3.4M10 9.6v8"/></svg>I have a load</button>
+        <button type="button" role="tab" id="tab-driver" data-side="driver" aria-selected="false" aria-controls="pane-driver" tabindex="-1"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5h9v9h-9zM11.5 8.5h3.6l2.4 3v3h-6z"/><circle cx="6" cy="15.6" r="1.6"/><circle cx="14.6" cy="15.6" r="1.6"/></svg>I have a truck</button>
+      </div>
+
+      <div class="pane reveal" id="pane-shipper" role="tabpanel" aria-labelledby="tab-shipper">
+        <ol class="steps">
+          <li><div><h3>Post your load</h3><p>Pickup and delivery locations, date, weight and the vehicle you need, from a mini truck to a tanker. Add photos and a note.</p></div></li>
+          <li><div><h3>Compare offers</h3><p>Drivers and carriers reply with a price and their vehicle. Choose the one that fits.</p></div></li>
+          <li><div><h3>Follow it</h3><p>Chat in the app and see the vehicle's live location once the load is on the road.</p></div></li>
+        </ol>
+        <div class="panel" role="img" aria-label="Example of the post-a-load form in the Load Finder app: empty pallets from Dallas back to Houston">
+          <div class="core" aria-hidden="true">
+            <div class="card">
+              <p class="form-title">Load details</p>
+              <div class="frow one"><div class="fcell"><small>Title</small><span>Empty Pallets</span></div></div>
+              <div class="frow"><div class="fcell"><small>Pickup Location</small><span>Dallas, TX</span></div><div class="fcell"><small>Delivery Location</small><span>Houston, TX</span></div></div>
+              <div class="frow"><div class="fcell"><small>Pickup Date</small><span>Sep 11, 09:30</span></div><div class="fcell"><small>Rate Amount</small><span>380 · USD</span></div></div>
+              <div class="frow"><div class="fcell"><small>Weight (metric tons)</small><span>4</span></div><div class="fcell"><small>Vehicle Type</small><span>Box Truck</span></div></div>
+              <div class="frow one" style="margin-bottom:0"><div class="fcell"><small>Notes</small><span>24 pallets, stackable</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane reveal" id="pane-driver" role="tabpanel" aria-labelledby="tab-driver">
+        <ol class="steps">
+          <li><div><h3>Search a route</h3><p>Enter origin, destination, vehicle type and the weight you can carry.</p></div></li>
+          <li><div><h3>Quote your price</h3><p>List your vehicle once, then send a price offer on any load. You can also publish a route offer for load owners to accept.</p></div></li>
+          <li><div><h3>Get notified</h3><p>Save a search and Load Finder lets you know when a matching load appears.</p></div></li>
+        </ol>
+        <div class="panel" role="img" aria-label="Example of a saved load search in the Load Finder app: Houston to Dallas, flatbed, with the alert saved message">
+          <div class="core" aria-hidden="true">
+            <div class="card">
+              <p class="form-title">Houston, TX → Dallas, TX</p>
+              <div class="chips"><span class="chip on">Flatbed</span><span class="chip">Up to 12 t</span></div>
+              <div class="saved" style="margin-top:16px">
+                <svg class="icon" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><path d="M6.6 10.2l2.3 2.3 4.5-4.8"/></svg>
+                <div><b>Alert saved</b><p>You will be notified when a matching load appears.</p></div>
+              </div>
+              <p class="tip"><b>One-time setup:</b> publish your vehicle before sending a price quote.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features" data-od-id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>What's inside</span>
+        <h2>Everything the job needs, in one app</h2>
+        <p>No separate messaging app, no phone tag, no paperwork for a single load. The load carries the whole conversation with it.</p>
+      </div>
+      <div class="bento reveal">
+        <div class="b-card span-4">
+          <div class="core2">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.2s5-4.7 5-8.7a5 5 0 0 0-10 0c0 4 5 8.7 5 8.7z"/><circle cx="10" cy="8.4" r="1.8"/></svg>
+            <h3>Location on your terms</h3>
+            <p>A driver's live location is shared only for an assigned load, and only while they choose to share it. The load owner follows the vehicle from the load screen.</p>
+            <div class="foot"><span class="quote"><i></i>Only the assigned driver can share tracking updates.</span></div>
+          </div>
+        </div>
+        <div class="b-card span-2">
+          <div class="core2">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h7A2.5 2.5 0 0 1 16 6v4.5A2.5 2.5 0 0 1 13.5 13H9.2L5.4 16v-3A2.5 2.5 0 0 1 4 10.5z"/></svg>
+            <h3>Chat where the deal is</h3>
+            <p>Messages live inside the load, so price and pickup details stay together.</p>
+            <div class="foot"><div class="bubbles"><span>Can you load Tuesday 9am?</span><span>Yes, see you then.</span></div></div>
+          </div>
+        </div>
+        <div class="b-card span-2">
+          <div class="core2">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="11" rx="2.2"/><circle cx="7.2" cy="10.2" r="1.7"/><path d="M11.5 8.8h3.6M11.5 12h3.6"/></svg>
+            <h3>No account to create</h3>
+            <p>Start with an anonymous ID and a display name. No phone number, no email, no password.</p>
+            <div class="foot"><span class="who"><i>D</i>Display name only</span></div>
+          </div>
+        </div>
+        <div class="b-card span-4">
+          <div class="core2">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l2.3 4.6 5.1.7-3.7 3.6.9 5-4.6-2.4-4.6 2.4.9-5L2.6 8.3l5.1-.7z"/></svg>
+            <h3>Reviews of the places you stop</h3>
+            <p>Read and leave ratings and photos of loading and unloading points. Report abuse or block a user at any time.</p>
+            <div class="foot"><span class="stars" aria-hidden="true"><svg class="icon" viewBox="0 0 20 20"><path d="M10 3l2.3 4.6 5.1.7-3.7 3.6.9 5-4.6-2.4-4.6 2.4.9-5L2.6 8.3l5.1-.7z"/></svg><svg class="icon" viewBox="0 0 20 20"><path d="M10 3l2.3 4.6 5.1.7-3.7 3.6.9 5-4.6-2.4-4.6 2.4.9-5L2.6 8.3l5.1-.7z"/></svg><svg class="icon" viewBox="0 0 20 20"><path d="M10 3l2.3 4.6 5.1.7-3.7 3.6.9 5-4.6-2.4-4.6 2.4.9-5L2.6 8.3l5.1-.7z"/></svg><svg class="icon" viewBox="0 0 20 20"><path d="M10 3l2.3 4.6 5.1.7-3.7 3.6.9 5-4.6-2.4-4.6 2.4.9-5L2.6 8.3l5.1-.7z"/></svg><svg class="icon" viewBox="0 0 20 20"><path d="M10 3l2.3 4.6 5.1.7-3.7 3.6.9 5-4.6-2.4-4.6 2.4.9-5L2.6 8.3l5.1-.7z"/></svg></span><span class="quote">Loading and unloading points</span></div>
+          </div>
+        </div>
+        <div class="b-card span-3">
+          <div class="core2">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M2.8 10h14.4M10 2.8c-2.9 3.9-2.9 10.5 0 14.4M10 2.8c2.9 3.9 2.9 10.5 0 14.4"/></svg>
+            <h3>In your language</h3>
+            <p>Ten interface languages, so the shipper and the driver can each read the details in their own.</p>
+            <div class="foot"><div class="langs"><span>English</span><span>Türkçe</span><span>Deutsch</span><span>Français</span><span>Español</span><span>Português</span><span>Русский</span><span>中文</span><span>العربية</span><span>हिन्दी</span></div></div>
+          </div>
+        </div>
+        <div class="b-card span-3">
+          <div class="core2">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.2V5.5h14v1.7a2.8 2.8 0 0 0 0 5.6v1.7H3v-1.7a2.8 2.8 0 0 0 0-5.6z"/><path d="M12 5.5v9"/></svg>
+            <h3>Free to start</h3>
+            <p>Posting a load is free. Drivers start with 3 offer credits, then choose a credit pack or Premium.</p>
+            <div class="foot"><span class="credits" aria-label="Three offer credits"><i></i><i></i><i></i><b>3 offer credits</b></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="premium" data-od-id="premium">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>The two tiers</span>
+        <h2>Free is enough to start. Premium removes the limits.</h2>
+        <p>Both live in the same app. Start free and upgrade only if you need more.</p>
+      </div>
+      <table class="compare reveal">
+        <thead>
+          <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Free</th><th scope="col" class="pro">Premium</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Download and post loads</th><td data-label="Free">Free</td><td class="pro" data-label="Premium">Free</td></tr>
+          <tr><th scope="row">Ads</th><td data-label="Free">Shown</td><td class="pro" data-label="Premium"><strong>Removed</strong></td></tr>
+          <tr><th scope="row">Price offers</th><td data-label="Free">3 offer credits to start, then packs of 5</td><td class="pro" data-label="Premium"><strong>Unlimited</strong></td></tr>
+          <tr><th scope="row">Your loads in search results</th><td data-label="Free">Ordered by pickup date</td><td class="pro" data-label="Premium"><strong>Shown first</strong>, with a featured badge</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Premium is an optional monthly subscription with a 1-month free trial. Cancel any time. Prices are shown in the App Store.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq" data-od-id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>FAQ</span>
+        <h2>Questions, answered</h2>
+        <p>What shippers and drivers ask before their first load.</p>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary>Is Load Finder free?<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <p><b>Yes.</b> The app is free to download and posting a load is free. The free version shows ads and gives drivers 3 offer credits to start. A pack of 5 credits or a Premium subscription adds more. Prices are shown in the App Store.</p>
+        </details>
+        <details>
+          <summary>Do I need an account?<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <p><b>No.</b> The app gives your device an anonymous ID and asks only for a display name. No phone number, no email, no password.</p>
+        </details>
+        <details>
+          <summary>Who transports my goods, and how do I pay?<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <p>The driver or carrier you choose. Load Finder is a marketplace: it doesn't transport goods and doesn't handle payments. You agree on the price in the app and pay the carrier directly.</p>
+        </details>
+        <details>
+          <summary>Is Load Finder a freight broker?<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <p><b>No.</b> Load Finder owns no trucks, employs no drivers and takes no commission on loads. It connects people who have something to move with people who have a vehicle.</p>
+        </details>
+        <details>
+          <summary>Where can I use it?<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <p>Wherever the app is available on the App Store — currently 172 countries and regions. You type the pickup and delivery locations yourself, so cross-border loads work too.</p>
+        </details>
+        <details>
+          <summary>What if no load matches my route?<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <p>Load Finder is new, so what's listed varies by region. Save the search with “Notify Me for This Load Search” and you'll get a notification as soon as a matching load is posted.</p>
+        </details>
+        <details>
+          <summary>Which vehicles are on Load Finder?<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <p>Mini trucks, box trucks, trailers, flatbeds, refrigerated trucks and tankers. When you post a load, you choose the type you need.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" data-od-id="closing">
+    <svg class="closing-route" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-40 470 C 330 520, 760 60, 1240 130" fill="none" stroke="rgba(232,238,249,0.16)" stroke-width="3"/>
+      <circle cx="72" cy="474" r="9" fill="none" stroke="#2DD4BF" stroke-width="3"/>
+    </svg>
+    <div class="closing-inner reveal">
+      <h2>Don't drive back empty.</h2>
+      <p>Find freight for the return leg — or post the load that's waiting for a truck.</p>
+      <a class="badge" href="https://apps.apple.com/app/id6785098948"><img src="img/app-store-badge-white-en.svg" alt="Download on the App Store" width="150" height="50"></a>
+    </div>
+  </section>
+</main>
+
+<footer data-od-id="footer">
+  <div class="site-foot reveal">
+    <div>
+      <a class="brand" href="./"><img src="img/apple-touch-icon.png" alt="" width="26" height="26">Load Finder</a>
+      <p>Load Finder is a marketplace, not a carrier or freight broker. It does not transport goods and does not process payments between users. Made by Zülfikar Işıklar.</p>
+    </div>
+    <div>
+      <h3>App</h3>
+      <ul>
+        <li><a href="https://apps.apple.com/app/id6785098948">Download for iPhone</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="./tr/" hreflang="tr" lang="tr" rel="alternate">Türkçe</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) { entries[i].target.classList.add('is-in'); io.unobserve(entries[i].target); }
+      }
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+    for (var r = 0; r < reveals.length; r++) { io.observe(reveals[r]); }
+  } else {
+    for (var k = 0; k < reveals.length; k++) { reveals[k].classList.add('is-in'); }
+  }
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.switch [role="tab"]'));
+  var panes = { shipper: document.getElementById('pane-shipper'), driver: document.getElementById('pane-driver') };
+  var currentSide = 'shipper';
+  var currentSectionId = '';
+  function select(side, focus) {
+    currentSide = side;
+    tabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-side') === side;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focus) { tab.focus(); }
+    });
+    Object.keys(panes).forEach(function (key) { panes[key].hidden = key !== side; });
+    if (spyLinks && currentSectionId) { markCurrent(currentSectionId); }
+  }
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () { select(tab.getAttribute('data-side')); });
+    tab.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        select(tabs[(index + 1) % tabs.length].getAttribute('data-side'), true);
+      }
+    });
+  });
+  select('shipper');
+  var sideLinks = document.querySelectorAll('[data-side-link]');
+  for (var s = 0; s < sideLinks.length; s++) {
+    sideLinks[s].addEventListener('click', function () { select(this.getAttribute('data-side-link')); });
+  }
+
+  // In-page links glide instead of jumping (instant when the visitor asks for less motion).
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var anchors = document.querySelectorAll('a[href^="#"]');
+  for (var a = 0; a < anchors.length; a++) {
+    anchors[a].addEventListener('click', function (event) {
+      var id = this.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if (!target) { return; }
+      event.preventDefault();
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      if (history.pushState) { history.pushState(null, '', '#' + id); }
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    });
+  }
+
+  // Mark the section in view in the pill nav.
+  var spyLinks = Array.prototype.slice.call(document.querySelectorAll('.nav ul a[href^="#"]'));
+  function markCurrent(id) {
+    spyLinks.forEach(function (link) {
+      var target = link.getAttribute('href').slice(1);
+      var mine = target === id && (target !== 'how' || link.getAttribute('data-side-link') === currentSide);
+      if (mine) { link.setAttribute('aria-current', 'true'); } else { link.removeAttribute('aria-current'); }
+    });
+  }
+  // Keep the set of sections crossing the spy band; when it empties (hero, closing band) nothing is marked.
+  var inBand = [];
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      for (var e = 0; e < entries.length; e++) {
+        var seen = entries[e].target.id, at = inBand.indexOf(seen);
+        if (entries[e].isIntersecting && at < 0) { inBand.push(seen); }
+        else if (!entries[e].isIntersecting && at >= 0) { inBand.splice(at, 1); }
+      }
+      currentSectionId = inBand.length ? inBand[inBand.length - 1] : '';
+      markCurrent(currentSectionId);
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    var sections = document.querySelectorAll('main section[id]');
+    for (var q = 0; q < sections.length; q++) { spy.observe(sections[q]); }
+  }
+})();
+</script>
+</body>
 </html>
